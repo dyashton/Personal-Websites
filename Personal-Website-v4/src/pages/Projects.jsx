@@ -110,6 +110,14 @@ export default function Projects() {
                 {selected.description}
               </p>
 
+              {selected.image ? (
+                <img
+                  src={selected.image}
+                  alt={`${selected.name} demo`}
+                  className="mt-6 max-h-[28rem] w-full border border-neutral-800 object-contain object-left"
+                />
+              ) : null}
+
               {selected.skills?.length ? (
                 <ul className="mt-5 flex flex-wrap gap-2">
                   {selected.skills.map((skill) => (
@@ -121,14 +129,6 @@ export default function Projects() {
                     </li>
                   ))}
                 </ul>
-              ) : null}
-
-              {selected.image ? (
-                <img
-                  src={selected.image}
-                  alt={`${selected.name} demo`}
-                  className="mt-6 max-h-[28rem] w-full object-contain object-left"
-                />
               ) : null}
             </article>
           ) : (

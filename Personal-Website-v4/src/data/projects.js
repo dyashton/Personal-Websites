@@ -9,6 +9,7 @@ import gcar from '../assets/GCar.png'
 import fakeMake from '../assets/FakeMake.gif'
 import shell from '../assets/Shell.gif'
 import kdTree from '../assets/KDTree.gif'
+import bridgeGa from '../assets/BridgeGA.gif'
 
 export const categories = [
   'All',
@@ -71,7 +72,7 @@ const raw = [
       'Optimization',
       'Structural Design',
     ],
-    github: 'https://github.com/dyashton/bridge-genetic-algorithm',
+    image: bridgeGa,
   },
   {
     name: 'CO₂ Affinity Molecule Generation',
