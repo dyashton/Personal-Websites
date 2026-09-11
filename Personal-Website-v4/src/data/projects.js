@@ -29,12 +29,13 @@ const raw = [
   {
     name: 'Multi-agent Framework for SOAP Note Generation',
     description:
-      'End-to-end multi-stage clinical NLP pipeline that turns doctor-patient transcripts into structured SOAP notes. Hybrid local/cloud LLM routing with Ollama (Mistral, Llama 3.2) for generation and scoring, and Gemini for claim verification and prompt optimization. Closed-loop multi-agent feedback with UMLS validation, Pydantic claim decomposition, PrimeKG retrieval via GLiNER NER, and evaluation against ground truth (token F1, ROUGE-L, LLM-as-a-judge) across 200+ transcripts.',
+      'End-to-end multi-stage clinical NLP pipeline in Python 3.13 that transforms doctor–patient transcripts into structured SOAP notes. Hybrid local/cloud LLM routing: local Ollama (Mistral, Llama 3.2) for generation/scoring and Google Gemini (ADK) for claim verification and prompt-rewrite retries. Closed-loop multi-agent feedback with UMLS/clinical term validation, Pydantic-enforced claim decomposition, and a Gemini-powered prompt optimizer. PrimeKG via GLiNER NER for knowledge-augmented verification. Evaluation: entity recall, token F1, ROUGE-L, LLM-as-a-judge, and transcript evidence checks across 200+ items; CSV/chart exports and a static HTML results viewer.',
     tags: ['Machine Learning', 'Software Development'],
     skills: [
       'Python',
       'Ollama',
       'Gemini',
+      'ADK',
       'Pydantic',
       'UMLS',
       'GLiNER',
@@ -46,7 +47,7 @@ const raw = [
   {
     name: 'Graph Attention Network for Molecular Property Prediction',
     description:
-      'Graph attention networks for molecular property prediction on QM9 (HOMO-LUMO gaps, validation MSE 0.05) and HIV (active molecule classification, ROC-AUC 0.82). Custom 36-dimensional molecular feature set for graph node initialization, with comparative analysis against CNNs and molecular fingerprint baselines.',
+      'Designed and evaluated GATs on QM9 for HOMO–LUMO gap prediction (validation MSE 0.05) and on HIV for activity prediction (ROC-AUC 0.82). Engineered a custom 36-dimensional molecular feature set for graph node initialization. Compared GAT performance against CNN and molecular-fingerprint baselines.',
     tags: ['Machine Learning', 'Computational Chemistry'],
     skills: [
       'Python',
@@ -61,7 +62,7 @@ const raw = [
   {
     name: 'Genetic Algorithm for Structural Bridge Design',
     description:
-      'Evolutionary genetic algorithm that generates and optimizes bridge designs, balancing structural efficiency against material and construction costs. Customized an open-source physics simulator for structural constraints, load testing, and custom evaluation metrics. Tournament selection, crossover, mutation, and elitism to avoid premature convergence.',
+      'Evolutionary genetic algorithm that automatically generates and optimizes bridge designs, balancing structural efficiency against material and construction costs. Customized an open-source physics simulator for structural constraints, load testing, and custom evaluation metrics. Tournament selection, crossover, mutation, and elitism to prevent premature convergence.',
     tags: ['Machine Learning', 'Software Development'],
     skills: [
       'Python',
@@ -70,6 +71,96 @@ const raw = [
       'Optimization',
       'Structural Design',
     ],
+  },
+  {
+    name: 'CO₂ Affinity Molecule Generation',
+    description:
+      'Packaged a reproducible REINFORCE fine-tune of a GuacaMol-NC prior for CO₂-binding objectives combining physchem terms, Tanimoto diversity, and Polar Focal Concavity (PFC). Evolved earlier PPO/DFT-complex experiments into training/inference CLIs, checkpoints, and scored libraries for replication.',
+    tags: ['Computational Chemistry', 'Machine Learning'],
+    skills: [
+      'Python',
+      'REINFORCE',
+      'GuacaMol',
+      'RDKit',
+      'Reinforcement Learning',
+      'DFT',
+    ],
+  },
+  {
+    name: 'MolSpec — Spec-Driven Molecular RL',
+    description:
+      'Design Spec + multi-agent LLM loop (Literature → Penalty Coder → REINFORCE → Critic) that turns a natural-language objective into coded rewards and iterates until convergence. Integrated literature search, motif/penalty plugins, and a run-inspection UI around a SMILES GPT prior.',
+    tags: ['Computational Chemistry', 'Machine Learning', 'Software Development'],
+    skills: [
+      'Python',
+      'REINFORCE',
+      'Multi-agent Systems',
+      'SMILES',
+      'LLM',
+      'Reinforcement Learning',
+    ],
+  },
+  {
+    name: 'PropMolFlow CO₂ Adaptation',
+    description:
+      'Adapted PropMolFlow (geometry-complete flow matching) to a custom CO₂-heuristic + MW-conditioned GuacaMol corpus and trained from scratch. Built post-generation xTB / DFT interaction-energy scoring and shortlist tooling for stronger CO₂ interaction energies.',
+    tags: ['Computational Chemistry', 'Machine Learning'],
+    skills: [
+      'Python',
+      'Flow Matching',
+      'PropMolFlow',
+      'xTB',
+      'DFT',
+      'GuacaMol',
+    ],
+  },
+  {
+    name: 'Uroflow Curve Digitization & Environment Classification',
+    description:
+      'Recovered calibrated uroflowmetry flow–time curves Q(t) from 77 phone screenshots of a commercial uroflow app (72 successful digitizations) via chart localization, theme-aware curve tracing, and peak-preserving volume calibration. Showed recording environment significantly shifts device-reported metrics; classified five environments at ~70% stratified 5-fold CV accuracy (Random Forest) from summary metrics and curve-shape features.',
+    tags: ['Machine Learning', 'Software Development'],
+    skills: [
+      'Python',
+      'Computer Vision',
+      'Random Forest',
+      'Signal Digitization',
+      'Scikit-Learn',
+    ],
+  },
+  {
+    name: 'LitReview → Quarto RevealJS',
+    description:
+      'uv-managed CLI that converts Obsidian literature-review notes into Quarto RevealJS decks via Gemini (folder mode: one dense slide per paper; topic mode: wiki-link traversal).',
+    tags: ['Software Development'],
+    skills: ['Python', 'uv', 'Gemini', 'Quarto', 'Obsidian'],
+  },
+  {
+    name: 'MCP Zotero Server',
+    description:
+      'Prototyped a FastMCP tool server and client for agent/tool calling, with local Ollama integration aimed at literature/Zotero workflows.',
+    tags: ['Software Development'],
+    skills: ['Python', 'FastMCP', 'MCP', 'Ollama', 'Zotero'],
+  },
+  {
+    name: 'Chapter Websites (ΛΦΕ & ΤΒΠ)',
+    description:
+      'Developed and maintain chapter sites on React + Vite + Tailwind + Cloudflare Pages (Functions + D1), with token-gated admin CSV editors for live content updates.',
+    tags: ['Software Development'],
+    skills: ['React', 'Vite', 'Tailwind', 'Cloudflare Pages', 'D1'],
+  },
+  {
+    name: 'RLFlockingSim (SFML + LibTorch)',
+    description:
+      'SFML/C++ boids flocking simulator (cohesion, alignment, separation) extended with a LibTorch policy network for learned bird control with spatial queries (quadtree).',
+    tags: ['Machine Learning', 'Low Level Programming'],
+    skills: ['C++', 'SFML', 'LibTorch', 'Reinforcement Learning', 'Quadtree'],
+  },
+  {
+    name: 'StockMarketPredictor',
+    description:
+      'XGBoost stock-price regressor for early tabular ML experimentation.',
+    tags: ['Machine Learning'],
+    skills: ['Python', 'XGBoost', 'Pandas', 'Scikit-Learn'],
   },
   {
     name: '3D Rotating ASCII Cube',
@@ -182,9 +273,17 @@ const raw = [
   {
     name: 'LLM-based Molecule Generator',
     description:
-      'Molecule generator using Transpharmer with reinforcement learning toward higher binding affinity and drug-likeness, evaluated with RDKit.',
+      'REINFORCE fine-tuning pipeline on a TransPharmer SMILES prior for NLRP3-related molecular discovery. Physchem hard gates, batch diversity, and mid-band shortlisting keep hits chemically usable while improving predicted affinity; benchmarked against GDC-2394 with RDKit. Custom XGBoost binding-affinity predictor trained on MD simulation outputs as a high-fidelity reward signal.',
     tags: ['Computational Chemistry', 'Machine Learning', 'Software Development'],
-    skills: ['Python', 'Pandas', 'NumPy', 'Reinforcement Learning', 'Rdkit'],
+    skills: [
+      'Python',
+      'TransPharmer',
+      'REINFORCE',
+      'XGBoost',
+      'RDKit',
+      'Reinforcement Learning',
+      'PyTorch',
+    ],
   },
 ]
 

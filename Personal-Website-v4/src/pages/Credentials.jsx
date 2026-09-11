@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import resumePng from '../assets/Ashton_Dy_Resume 5-31-26-1.png'
-import resumePdf from '../assets/Ashton_Dy_Resume 5-31-26.pdf'
-import cvPdf from '../assets/Ashton_Dy_CV 5-31-26.pdf'
-import cv1 from '../assets/Ashton_Dy_CV 5-31-26-1.png'
-import cv2 from '../assets/Ashton_Dy_CV 5-31-26-2.png'
-import cv3 from '../assets/Ashton_Dy_CV 5-31-26-3.png'
+import resumePng from '../assets/Ashton_Dy_Resume 9-9-2026-1.png'
+import resumePdf from '../assets/Ashton_Dy_Resume 9-9-2026.pdf'
+import cvPdf from '../assets/Ashton_Dy_CV 9-11-26.pdf'
+import cv1 from '../assets/Ashton_Dy_CV 9-11-26-1.png'
+import cv2 from '../assets/Ashton_Dy_CV 9-11-26-2.png'
+import cv3 from '../assets/Ashton_Dy_CV 9-11-26-3.png'
+import cv4 from '../assets/Ashton_Dy_CV 9-11-26-4.png'
 
-const cvPages = [cv1, cv2, cv3]
+const cvPages = [cv1, cv2, cv3, cv4]
 
 export default function Credentials() {
   const [page, setPage] = useState(0)

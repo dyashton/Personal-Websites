@@ -1,10 +1,24 @@
 import { useEffect, useRef, useState } from 'react'
-import { courses, education, gpa, jobs, research } from '../data/experience'
+import {
+  courses,
+  education,
+  gpa,
+  honors,
+  involvement,
+  jobs,
+  presentations,
+  publications,
+  research,
+} from '../data/experience'
 
 const sections = [
   { id: 'education', label: 'Education' },
   { id: 'research', label: 'Research' },
   { id: 'professional', label: 'Professional' },
+  { id: 'publications', label: 'Publications' },
+  { id: 'presentations', label: 'Presentations' },
+  { id: 'involvement', label: 'Involvement' },
+  { id: 'honors', label: 'Honors' },
   { id: 'coursework', label: 'Course Work' },
 ]
 
@@ -21,15 +35,32 @@ function Section({ id, title, children }) {
 
 function Entry({ title, meta, children }) {
   return (
-    <article className="py-5">
-      <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-        <h3 className="text-lg text-neutral-100">{title}</h3>
-        {meta ? (
-          <p className="shrink-0 text-sm text-neutral-500">{meta}</p>
-        ) : null}
-      </div>
-      <div className="mt-3 text-[15px] leading-relaxed text-neutral-300">{children}</div>
+    <article className="py-5 text-left">
+      <h3 className="w-full text-lg text-neutral-100">{title}</h3>
+      {meta ? <p className="mt-1 w-full text-sm text-neutral-500">{meta}</p> : null}
+      {children ? (
+        <div className="mt-3 w-full text-[15px] leading-relaxed text-neutral-300">
+          {children}
+        </div>
+      ) : null}
     </article>
+  )
+}
+
+function Authors({ authors }) {
+  const parts = authors.split(/(Dy, A\.)/)
+  return (
+    <p className="text-neutral-400">
+      {parts.map((part, i) =>
+        part === 'Dy, A.' ? (
+          <strong key={i} className="font-semibold text-neutral-200">
+            {part}
+          </strong>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </p>
   )
 }
 
@@ -63,6 +94,9 @@ function SectionNav({ activeId, onNavigate }) {
 export default function Experience() {
   const [activeId, setActiveId] = useState(sections[0].id)
   const mainRef = useRef(null)
+  const navLockRef = useRef(false)
+  const navLockGenRef = useRef(0)
+  const unlockTimerRef = useRef(null)
 
   const byCategory = courses.reduce((acc, course) => {
     ;(acc[course.category] ??= []).push(course)
@@ -73,28 +107,56 @@ export default function Experience() {
     const root = mainRef.current
     if (!root) return
 
-    const elements = sections
-      .map(({ id }) => document.getElementById(id))
-      .filter(Boolean)
+    let raf = 0
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        if (visible[0]?.target?.id) setActiveId(visible[0].target.id)
-      },
-      { root, rootMargin: '-10% 0px -55% 0px', threshold: [0, 0.25, 0.5, 1] },
-    )
+    function syncActive() {
+      if (navLockRef.current) return
 
-    elements.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
+      const probe = root.getBoundingClientRect().top + 48
+      let current = sections[0].id
+      for (const { id } of sections) {
+        const el = document.getElementById(id)
+        if (!el) continue
+        if (el.getBoundingClientRect().top <= probe) current = id
+      }
+
+      setActiveId((prev) => (prev === current ? prev : current))
+    }
+
+    function onScroll() {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(syncActive)
+    }
+
+    root.addEventListener('scroll', onScroll, { passive: true })
+    syncActive()
+
+    return () => {
+      root.removeEventListener('scroll', onScroll)
+      cancelAnimationFrame(raf)
+      clearTimeout(unlockTimerRef.current)
+    }
   }, [])
 
   function navigate(id) {
     const el = document.getElementById(id)
-    if (!el) return
+    const root = mainRef.current
+    if (!el || !root) return
+
+    const gen = ++navLockGenRef.current
+    navLockRef.current = true
     setActiveId(id)
+    clearTimeout(unlockTimerRef.current)
+
+    const unlock = () => {
+      if (navLockGenRef.current !== gen) return
+      navLockRef.current = false
+    }
+
+    root.addEventListener('scrollend', unlock, { once: true })
+    // Fallback when scrollend isn't fired (no-op scroll or older browsers)
+    unlockTimerRef.current = setTimeout(unlock, 800)
+
     el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
@@ -110,11 +172,10 @@ export default function Experience() {
             Experience
           </h1>
           <p className="mb-4 max-w-xl text-[15px] leading-relaxed text-neutral-400">
-            Education, research, industry work, and coursework.
+            Education, research, industry work, publications, and campus involvement.
           </p>
 
           <Section id="education" title="Education">
-            <p className="mb-2 text-[15px] text-neutral-400">Where I studied and what I focused on.</p>
             {education.map((item) => (
               <Entry key={item.name} title={item.name} meta={item.year}>
                 <p>{item.description}</p>
@@ -123,9 +184,12 @@ export default function Experience() {
           </Section>
 
           <Section id="research" title="Research">
-            <p className="mb-2 text-[15px] text-neutral-400">Labs and what I worked on.</p>
             {research.map((lab) => (
-              <Entry key={lab.name} title={lab.name}>
+              <Entry
+                key={lab.name}
+                title={lab.position ? `${lab.position} · ${lab.name}` : lab.name}
+                meta={lab.date}
+              >
                 <ul className="list-disc space-y-2 pl-5">
                   {lab.bullets.map((b) => (
                     <li key={b}>{b}</li>
@@ -136,7 +200,6 @@ export default function Experience() {
           </Section>
 
           <Section id="professional" title="Professional">
-            <p className="mb-2 text-[15px] text-neutral-400">Internships and applied engineering.</p>
             {jobs.map((job) => (
               <Entry
                 key={job.name}
@@ -152,9 +215,63 @@ export default function Experience() {
             ))}
           </Section>
 
+          <Section id="publications" title="Publications">
+            {publications.map((pub) => (
+              <Entry key={pub.title} title={pub.title} meta={`${pub.venue}, ${pub.year}`}>
+                <Authors authors={pub.authors} />
+                {pub.url ? (
+                  <p className="mt-2">
+                    <a
+                      href={pub.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-[var(--accent-teal)] underline-offset-2 hover:underline"
+                    >
+                      {pub.url.includes('arxiv') ? 'arXiv' : pub.url.includes('ssrn') ? 'SSRN' : 'Link'}
+                    </a>
+                  </p>
+                ) : null}
+              </Entry>
+            ))}
+          </Section>
+
+          <Section id="presentations" title="Presentations">
+            {presentations.map((p) => (
+              <Entry key={`${p.event}-${p.title}`} title={p.title} meta={p.event}>
+                {p.detail ? <p>{p.detail}</p> : null}
+              </Entry>
+            ))}
+          </Section>
+
+          <Section id="involvement" title="Involvement">
+            {involvement.map((item) => (
+              <Entry
+                key={item.name}
+                title={`${item.role} · ${item.name}`}
+                meta={item.date}
+              >
+                {item.bullets.length > 0 ? (
+                  <ul className="list-disc space-y-2 pl-5">
+                    {item.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </Entry>
+            ))}
+          </Section>
+
+          <Section id="honors" title="Honors">
+            {honors.map((h) => (
+              <Entry key={h.title} title={h.title}>
+                {h.detail ? <p>{h.detail}</p> : null}
+              </Entry>
+            ))}
+          </Section>
+
           <Section id="coursework" title="Course Work">
             <p className="mb-4 text-[15px] text-neutral-400">
-              Selected courses. Currently enrolled marked with ›. Cumulative GPA:{' '}
+              Currently enrolled marked with ›. Cumulative GPA:{' '}
               <span className="text-neutral-200">{gpa}</span>
             </p>
             <div className="space-y-8">
