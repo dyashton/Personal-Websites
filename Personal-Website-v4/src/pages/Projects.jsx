@@ -85,6 +85,27 @@ export default function Projects() {
               <h2 className="text-2xl font-medium tracking-tight text-neutral-100">
                 {selected.name}
               </h2>
+              {selected.github ? (
+                <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+                  {(Array.isArray(selected.github)
+                    ? selected.github
+                    : [selected.github]
+                  ).map((url) => {
+                    const label = url.replace(/^https:\/\/github\.com\//, '')
+                    return (
+                      <a
+                        key={url}
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-sm text-neutral-400 underline-offset-4 transition-colors hover:text-neutral-200 hover:underline"
+                      >
+                        {label}
+                      </a>
+                    )
+                  })}
+                </div>
+              ) : null}
               <p className="mt-4 text-[15px] leading-relaxed text-neutral-300">
                 {selected.description}
               </p>

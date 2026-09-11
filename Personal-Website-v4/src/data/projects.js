@@ -71,6 +71,7 @@ const raw = [
       'Optimization',
       'Structural Design',
     ],
+    github: 'https://github.com/dyashton/bridge-genetic-algorithm',
   },
   {
     name: 'CO₂ Affinity Molecule Generation',
@@ -85,6 +86,7 @@ const raw = [
       'Reinforcement Learning',
       'DFT',
     ],
+    github: 'https://github.com/dyashton/CO2_Binding_Public',
   },
   {
     name: 'MolSpec — Spec-Driven Molecular RL',
@@ -99,6 +101,7 @@ const raw = [
       'LLM',
       'Reinforcement Learning',
     ],
+    github: 'https://github.com/dyashton/MolSpec',
   },
   {
     name: 'PropMolFlow CO₂ Adaptation',
@@ -113,6 +116,7 @@ const raw = [
       'DFT',
       'GuacaMol',
     ],
+    github: 'https://github.com/dyashton/PropMolFlow_CO2',
   },
   {
     name: 'Uroflow Curve Digitization & Environment Classification',
@@ -147,6 +151,10 @@ const raw = [
       'Developed and maintain chapter sites on React + Vite + Tailwind + Cloudflare Pages (Functions + D1), with token-gated admin CSV editors for live content updates.',
     tags: ['Software Development'],
     skills: ['React', 'Vite', 'Tailwind', 'Cloudflare Pages', 'D1'],
+    github: [
+      'https://github.com/dyashton/LPHIE_UTK_Website',
+      'https://github.com/dyashton/lfe-website',
+    ],
   },
   {
     name: 'RLFlockingSim (SFML + LibTorch)',
@@ -178,6 +186,7 @@ const raw = [
     tags: ['Software Development'],
     skills: ['React', 'PostgreSQL', 'Electron', 'Flask', 'Python', 'JavaScript'],
     image: notex,
+    github: 'https://github.com/dyashton/Notex',
   },
   {
     name: 'Credit Card Fraud Detection',
@@ -232,6 +241,7 @@ const raw = [
     tags: ['Software Development'],
     skills: ['React', 'Express.js', 'MongoDB', 'Spotify API', 'JavaScript'],
     image: weatherApp,
+    github: 'https://github.com/dyashton/Weather-App',
   },
   {
     name: 'Instigram',
@@ -246,6 +256,7 @@ const raw = [
     description: 'Personal website portfolio.',
     tags: ['Software Development'],
     skills: ['React', 'Tailwind', 'JavaScript'],
+    github: 'https://github.com/dyashton/Personal-Websites',
   },
   {
     name: 'Hashing Algorithm',
@@ -283,6 +294,10 @@ const raw = [
       'RDKit',
       'Reinforcement Learning',
       'PyTorch',
+    ],
+    github: [
+      'https://github.com/dyashton/Final_Molecule_Gen',
+      'https://github.com/dyashton/Molecule_Generation_Workflow',
     ],
   },
 ]
