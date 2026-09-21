@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "daily-digest",
+  "compatibility_date": "2026-09-20",
+  "main": "worker/index.ts",
+  "assets": {
+    "directory": "./dist/client",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "daily-digest",
+      "database_id": "bb0e61f8-a2af-4cf6-a302-634c4f7c6d1c",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
