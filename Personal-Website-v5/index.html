@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head.html -->
+    <meta
+      name="description"
+      content="Ashton Dy: computer scientist and computational chemist building GPU-accelerated software for molecular simulation."
+    />
+    <title>Ashton Dy</title>
+    <script type="module" src="/src/pages/home.js"></script>
+  </head>
+  <body class="home loading">
+    <ad-seigaiha variant="backdrop"></ad-seigaiha>
+    <!-- @include skip.html -->
+
+    <main id="main">
+      <header class="hero">
+      <!-- @include tabs.html -->
+        <div class="hero-scene">
+          <div class="ground-wipe">
+            <svg id="hero-scene" aria-hidden="true" focusable="false"></svg>
+          </div>
+          <div class="ray-box" id="hero-rays" aria-hidden="true"></div>
+          <div class="hero-wing" id="hero-wing" aria-hidden="true"></div>
+          <!-- The second sun: the first one's layers again, turned half round into the bottom left -->
+          <div class="sun-two" aria-hidden="true">
+            <div class="ray-box" id="hero-rays-2"></div>
+            <div class="hero-wing" id="hero-wing-2"></div>
+          </div>
+          <svg class="hero-dust" id="hero-dust" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <div class="hero-frame framed" aria-hidden="true">
+          <div class="frame-sides" id="frame-sides"></div>
+        </div>
+        <div class="hero-text">
+          <h1>Ashton Dy</h1>
+          <ad-rule class="hero-orn"></ad-rule>
+          <p class="tagline">Computational molecular science</p>
+          <p class="lede">
+            Computer scientist and computational chemist. I build GPU-accelerated software that brings the
+            hidden structure of molecular simulations into view.
+          </p>
+          <nav class="actions" aria-label="Explore">
+            <a class="btn btn-gold" href="/projects/">Projects</a>
+            <a class="btn btn-line" href="/experience/">Experience</a>
+            <a class="btn btn-line" href="/credentials/">Resume</a>
+          </nav>
+        </div>
+      </header>
+    </main>
+  </body>
+</html>

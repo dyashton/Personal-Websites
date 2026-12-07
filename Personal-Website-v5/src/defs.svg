@@ -1,0 +1,245 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-metal" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="900" spreadMethod="reflect">
+      <stop offset="0" stop-color="#f7e1a0" />
+      <stop offset=".18" stop-color="#d8b04c" />
+      <stop offset=".4" stop-color="#f0d27e" />
+      <stop offset=".62" stop-color="#b8892f" />
+      <stop offset=".8" stop-color="#e2bd5c" />
+      <stop offset="1" stop-color="#9c7329" />
+    </linearGradient>
+    <linearGradient id="g-orn" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8e3a3" />
+      <stop offset=".35" stop-color="#d4a945" />
+      <stop offset=".65" stop-color="#f2d27a" />
+      <stop offset="1" stop-color="#8f6824" />
+    </linearGradient>
+    <radialGradient id="g-glow">
+      <stop offset="0" stop-color="#e9c46a" stop-opacity=".24" />
+      <stop offset=".45" stop-color="#d6ae4a" stop-opacity=".08" />
+      <stop offset="1" stop-color="#d6ae4a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gold leaf: streaky dark crinkle + fine bright speckle, both clipped to the shape -->
+    <filter id="leaf" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".55 .09" numOctaves="2" seed="3" result="streakNoise" />
+      <feColorMatrix in="streakNoise" type="matrix" values="0 0 0 0 .22  0 0 0 0 .15  0 0 0 0 .04  2.6 0 0 0 -1.25" result="streak" />
+      <feComposite in="streak" in2="SourceAlpha" operator="in" result="crinkle" />
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9" result="speckNoise" />
+      <feColorMatrix in="speckNoise" type="matrix" values="0 0 0 0 1  0 0 0 0 .95  0 0 0 0 .78  0 6 0 0 -3.9" result="speck" />
+      <feComposite in="speck" in2="SourceAlpha" operator="in" result="sparkle" />
+      <feMerge>
+        <feMergeNode in="SourceGraphic" />
+        <feMergeNode in="crinkle" />
+        <feMergeNode in="sparkle" />
+      </feMerge>
+    </filter>
+
+    <!-- The sun's churning surface: soft bright cells of light, clipped to the disc -->
+    <filter id="sun-cells" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="21" result="cellNoise" />
+      <feColorMatrix in="cellNoise" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .72  3.4 0 0 0 -1.55" result="cells" />
+      <feComposite in="cells" in2="SourceAlpha" operator="in" />
+    </filter>
+
+    <!-- Leiwen key corner (top-left orientation; mirrored in CSS for the others) -->
+    <symbol id="corner" viewBox="0 0 40 40">
+      <g fill="none" stroke="url(#g-orn)" stroke-width="1.3">
+        <path d="M2 12H40M12 2V40" />
+        <path d="M18 40V18H40" />
+        <path d="M2 2h12v12H2z" />
+        <path d="M8 8h12v12H8z" />
+      </g>
+    </symbol>
+
+    <!-- AD seal medallion -->
+    <symbol id="seal" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="19" fill="#6e1414" stroke="url(#g-orn)" stroke-width="1" />
+      <circle cx="20" cy="20" r="15.6" fill="none" stroke="url(#g-orn)" stroke-width=".7" />
+      <g fill="#6e1414" stroke="#d6ae4a" stroke-width=".7">
+        <rect x="18.4" y=".4" width="3.2" height="3.2" />
+        <rect x="18.4" y="36.4" width="3.2" height="3.2" />
+        <rect x=".4" y="18.4" width="3.2" height="3.2" />
+        <rect x="36.4" y="18.4" width="3.2" height="3.2" />
+      </g>
+      <text x="20" y="25.2" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-weight="600" font-size="15" fill="#f0d585">AD</text>
+    </symbol>
+
+    <!-- Ornament rule: arrow tip (points left; mirrored for the right end) -->
+    <symbol id="ornA" viewBox="0 0 30 12">
+      <g fill="none" stroke="#d6ae4a" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 1.5 3 6l6 4.5" />
+        <path d="M3 6h19" />
+      </g>
+      <circle cx="26.5" cy="6" r="1.7" fill="#d6ae4a" />
+    </symbol>
+
+    <!-- Ornament rule: centre diamond with plum blossom -->
+    <symbol id="ornC" viewBox="0 0 120 24">
+      <path d="M0 12h26M94 12h26" stroke="#d6ae4a" stroke-width="1" />
+      <g fill="#d6ae4a">
+        <circle cx="31" cy="12" r="1.3" />
+        <circle cx="37" cy="12" r="1.3" />
+        <circle cx="83" cy="12" r="1.3" />
+        <circle cx="89" cy="12" r="1.3" />
+      </g>
+      <path d="M60 1 71 12 60 23 49 12z" fill="none" stroke="url(#g-orn)" stroke-width="1.1" />
+      <path d="M60 4.2 67.8 12 60 19.8 52.2 12z" fill="none" stroke="url(#g-orn)" stroke-width=".6" />
+      <g fill="#e2bd5c">
+        <circle cx="60" cy="9.1" r="1.5" />
+        <circle cx="62.76" cy="11.1" r="1.5" />
+        <circle cx="61.7" cy="14.35" r="1.5" />
+        <circle cx="58.3" cy="14.35" r="1.5" />
+        <circle cx="57.24" cy="11.1" r="1.5" />
+      </g>
+      <circle cx="60" cy="12" r="1.05" fill="#8e1b1b" />
+    </symbol>
+
+    <!-- ===== Surfaces for components ===== -->
+    <!-- Black lacquer: deep, with a soft pool of reflected light -->
+    <radialGradient id="g-lacquer" cx=".42" cy=".32" r=".9">
+      <stop offset="0" stop-color="#1a212c" />
+      <stop offset=".55" stop-color="#0c1017" />
+      <stop offset="1" stop-color="#050709" />
+    </radialGradient>
+    <!-- Celadon glaze: pale grey-green ceramic, for kintsugi -->
+    <radialGradient id="g-celadon" cx=".4" cy=".3" r=".95">
+      <stop offset="0" stop-color="#c9d3c4" />
+      <stop offset=".6" stop-color="#9fb1a1" />
+      <stop offset="1" stop-color="#6f8374" />
+    </radialGradient>
+    <!-- Glassy sheen laid over enamel and lacquer -->
+    <linearGradient id="g-sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".1" />
+      <stop offset=".45" stop-color="#fff" stop-opacity=".02" />
+      <stop offset="1" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <!-- Halo at the heart of a glory burst -->
+    <radialGradient id="g-halo">
+      <stop offset="0" stop-color="#fff4cf" stop-opacity=".95" />
+      <stop offset=".35" stop-color="#f0d27e" stop-opacity=".55" />
+      <stop offset="1" stop-color="#d6ae4a" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- ===== Icon set: 48×48, outline only, stroke = currentColor ===== -->
+    <symbol id="i-ruyi" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 37C14 31.5 8 26 9.6 19C11 13.4 18 11.8 21 16.2C22 12 26 12 27 16.2C30 11.8 37 13.4 38.4 19C40 26 34 31.5 24 37Z" />
+        <path d="M24 33C17.5 29.4 13.6 25.6 14.6 21.2C15.4 18 19.3 17.6 21 20.6" />
+        <path d="M24 33C30.5 29.4 34.4 25.6 33.4 21.2C32.6 18 28.7 17.6 27 20.6" />
+        <path d="M21 20.6C21.6 22.4 23 23.4 24 23.4C25 23.4 26.4 22.4 27 20.6" />
+        <path d="M24 37V44" />
+      </g>
+    </symbol>
+
+    <symbol id="i-cloud-collar" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round">
+        <g id="i-cc-lobe">
+          <path d="M17.6 17.6C10.5 14.2 14 6 19.6 6.6Q22.8 7 24 3.6Q25.2 7 28.4 6.6C34 6 37.5 14.2 30.4 17.6" />
+          <path d="M20.2 18.4C17 16.4 18.6 11.6 21.4 11.9Q23.3 12.1 24 10Q24.7 12.1 26.6 11.9C29.4 11.6 31 16.4 27.8 18.4" stroke-width=".8" />
+        </g>
+        <use href="#i-cc-lobe" transform="rotate(90 24 24)" />
+        <use href="#i-cc-lobe" transform="rotate(180 24 24)" />
+        <use href="#i-cc-lobe" transform="rotate(270 24 24)" />
+        <circle cx="24" cy="24" r="3" />
+      </g>
+    </symbol>
+
+    <symbol id="i-endless-knot" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" transform="rotate(45 24 24)">
+        <path d="M17 17H31V31H17Z" />
+        <path d="M21.67 17V31M26.33 17V31M17 21.67H31M17 26.33H31" />
+        <path d="M21.67 17V14A7.67 7.67 0 1 0 14 21.67H17" />
+        <path d="M31 21.67H34A7.67 7.67 0 1 0 26.33 14V17" />
+        <path d="M26.33 31V34A7.67 7.67 0 1 0 34 26.33H31" />
+        <path d="M17 26.33H14A7.67 7.67 0 1 0 21.67 34V31" />
+      </g>
+    </symbol>
+
+    <symbol id="i-armillary" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+        <circle cx="24" cy="21" r="14" />
+        <ellipse cx="24" cy="21" rx="14" ry="4.2" transform="rotate(-23 24 21)" />
+        <ellipse cx="24" cy="21" rx="14" ry="5.4" transform="rotate(18 24 21)" stroke-width=".8" />
+        <ellipse cx="24" cy="21" rx="5" ry="14" stroke-width=".8" />
+        <path d="M18.6 6.8L29.4 35.2" />
+        <circle cx="24" cy="21" r="2" fill="currentColor" stroke="none" />
+        <path d="M24 35V40M17 43H31M19 40H29L31 43" stroke-linejoin="round" />
+      </g>
+    </symbol>
+
+    <symbol id="i-dougong" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M3 13H45V17H3Z" />
+        <path d="M5 17H10V19.5L9 21H6L5 19.5Z M21.5 17H26.5V19.5L25.5 21H22.5L21.5 19.5Z M38 17H43V19.5L42 21H39L38 19.5Z" />
+        <path d="M4 21H44Q44 25 41 25H7Q4 25 4 21Z" />
+        <path d="M10 25H15V27.5L14 29H11L10 27.5Z M21.5 25H26.5V27.5L25.5 29H22.5L21.5 27.5Z M33 25H38V27.5L37 29H34L33 27.5Z" />
+        <path d="M9 29H39Q39 33 36 33H12Q9 33 9 29Z" />
+        <path d="M17 33H31V36.5L28.5 40H19.5L17 36.5Z" />
+        <path d="M20 40V45M28 40V45" />
+      </g>
+    </symbol>
+
+    <symbol id="i-gongshi" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+        <path d="M20 39C16.6 34 21.2 31 18 26C14.8 21 19 18 16.8 12.8C15.4 8.6 21 5.4 25.2 7.6C29 9.4 26.8 12.8 31 14.2C35.4 15.6 33.2 21.2 30 23.2C27 25.2 32.4 29 30.2 33C28.8 36.6 31 37.6 28 39Z" />
+        <ellipse cx="22.8" cy="14.6" rx="2" ry="2.7" />
+        <ellipse cx="26.6" cy="25.8" rx="1.7" ry="2.4" />
+        <circle cx="21.6" cy="32.2" r="1.4" />
+        <path d="M14 39H34V42H14Z M16.5 42V44.5M31.5 42V44.5" />
+      </g>
+    </symbol>
+
+    <symbol id="i-inkstone" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+        <rect x="11" y="6" width="26" height="36" rx="3" />
+        <rect x="14.5" y="9.5" width="19" height="29" rx="1.5" stroke-width=".8" />
+        <path d="M15.5 19Q24 11.5 32.5 19" />
+        <path d="M18 16.4C19.2 14.6 21.8 14.4 22.6 16.2M30 16.4C28.8 14.6 26.2 14.4 25.4 16.2" stroke-width=".8" />
+      </g>
+    </symbol>
+
+    <symbol id="i-brush-rest" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M7 36L13.5 25L17.5 30L24 15L30.5 30L34.5 25L41 36Z" />
+        <path d="M5 38H43" />
+        <path d="M9 29.2L40 29.6" stroke-width="1.6" />
+        <path d="M9 29.2Q5.5 29.4 3.5 28.2Q5.6 28.2 9 28.4" />
+      </g>
+    </symbol>
+
+    <symbol id="i-glory" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <circle cx="24" cy="24" r="5.5" stroke-width="1.2" />
+        <circle cx="24" cy="24" r="8" stroke-width=".7" />
+        <path stroke-width="1.2" d="M24 2V12M24 36V46M2 24H12M36 24H46M8.4 8.4L15.5 15.5M32.5 32.5L39.6 39.6M39.6 8.4L32.5 15.5M15.5 32.5L8.4 39.6" />
+        <path stroke-width=".7" d="M28.2 5.6L26.6 13.6M19.8 42.4L21.4 34.4M42.4 28.2L34.4 26.6M5.6 19.8L13.6 21.4M42.4 19.8L34.4 21.4M5.6 28.2L13.6 26.6M28.2 42.4L26.6 34.4M19.8 5.6L21.4 13.6" />
+      </g>
+    </symbol>
+    <!-- Contact line icons -->
+    <symbol id="i-mail" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round">
+        <rect x="7" y="12" width="34" height="24" rx="1.5" />
+        <path d="M7.6 12.8L24 26L40.4 12.8" />
+      </g>
+    </symbol>
+    <symbol id="i-camera" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <rect x="9" y="9" width="30" height="30" rx="8" />
+        <circle cx="24" cy="24" r="7" />
+        <circle cx="32.6" cy="15.4" r="1.2" fill="currentColor" stroke="none" />
+      </g>
+    </symbol>
+    <symbol id="i-in" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="8" y="8" width="32" height="32" rx="2" />
+        <path d="M16 21V33M16 15.6V15.8M22 33V21M22 26.5C22 23 24.4 21 27.2 21C30 21 32 22.8 32 26.5V33" />
+      </g>
+    </symbol>
+    <symbol id="i-code" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 15L8 24L17 33M31 15L40 24L31 33M27 11L21 37" />
+      </g>
+    </symbol>
+  </defs>
+</svg>

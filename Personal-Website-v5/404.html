@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head.html -->
+    <meta name="robots" content="noindex" />
+    <title>Page not found · Ashton Dy</title>
+    <script type="module" src="/src/pages/not-found.js"></script>
+  </head>
+  <body>
+    <ad-seigaiha variant="backdrop"></ad-seigaiha>
+    <!-- @include skip.html -->
+
+    <main id="main" class="page">
+      <!-- @include tabs.html -->
+      <div class="page-body nf-body">
+        <!-- The address the visitor typed, cracked and mended in gold (drawn by src/pages/not-found.js) -->
+        <h1 class="nf-head">
+          <span class="sr-only">Page not found: </span>
+          <span class="nf-break">
+            <span class="nf-path" id="nf-path">/404</span>
+            <svg class="nf-seam" id="nf-seam" aria-hidden="true" focusable="false"></svg>
+          </span>
+        </h1>
+        <ad-rule class="page-rule"></ad-rule>
+        <p class="nf-copy">Nothing on this site lives at that address.</p>
+
+        <!-- Filled in when the address is close to a real page -->
+        <div class="nf-guess" id="nf-guess" hidden></div>
+
+        <div class="nf-index" id="nf-index">
+          <h2>Every page on the site</h2>
+          <ul>
+            <li><a href="/">Home</a><span>The front page</span></li>
+            <li><a href="/projects/">Projects</a><span>Filter by field, open one for its demo and repository</span></li>
+            <li><a href="/experience/">Experience</a><span>Education, research, jobs, publications, coursework</span></li>
+            <li><a href="/credentials/">Credentials</a><span>Résumé and CV, with PDF downloads</span></li>
+            <li><a href="/contact/">Contact</a><span>Email, Instagram, LinkedIn, GitHub</span></li>
+          </ul>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,224 @@
+/* Component library styles. Docs and live demos: /components.html */
+
+/* ---------- Generated-SVG components ---------- */
+
+ad-glory,
+ad-kintsugi,
+ad-makie,
+ad-cloisonne,
+ad-brushstroke {
+  display: block;
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+}
+
+ad-glory > svg,
+ad-kintsugi > svg,
+ad-makie > svg,
+ad-cloisonne > svg,
+ad-brushstroke > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Default proportions; override with height / aspect-ratio */
+ad-glory {
+  aspect-ratio: 1;
+}
+
+ad-glory[origin='top'],
+ad-glory[origin='bottom'] {
+  aspect-ratio: 2 / 1;
+}
+
+ad-kintsugi {
+  aspect-ratio: 4 / 3;
+}
+
+ad-makie {
+  aspect-ratio: 16 / 9;
+}
+
+ad-cloisonne {
+  aspect-ratio: 3 / 1;
+}
+
+ad-brushstroke {
+  aspect-ratio: 6 / 1;
+  overflow: visible;
+}
+
+/* Lay a component over any positioned parent (e.g. kintsugi over a card or photo) */
+.overlay {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  pointer-events: none;
+}
+
+/* ---------- Icons ---------- */
+
+ad-icon {
+  display: inline-block;
+  width: var(--icon-size, 48px);
+  height: var(--icon-size, 48px);
+  color: var(--gold);
+  vertical-align: middle;
+  flex: none;
+}
+
+ad-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- Silk damask: tone-on-tone section ground ---------- */
+
+.silk {
+  background-color: var(--silk-ground, var(--deep));
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M-1 1L1-1M0 6L6 0M5 7L7 5' stroke='%23e9ebee' stroke-opacity='.035'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23d6ae4a' stroke-opacity='.07'%3E%3Cpath d='M0 48L48 0L96 48L48 96Z'/%3E%3Cpath d='M48 37C52 37 54 40 54 42C57 42 59 44 59 48C59 52 57 54 54 54C54 57 52 59 48 59C44 59 42 57 42 54C39 54 37 52 37 48C37 44 39 42 42 42C42 40 44 37 48 37Z'/%3E%3Ccircle cx='48' cy='48' r='3'/%3E%3Cpath d='M0 11C4 11 6 14 6 16 M0 85C4 85 6 82 6 80 M96 11C92 11 90 14 90 16 M96 85C92 85 90 82 90 80 M11 0C11 4 14 6 16 6 M85 0C85 4 82 6 80 6 M11 96C11 92 14 90 16 90 M85 96C85 92 82 90 80 90'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:
+    6px 6px,
+    96px 96px;
+}
+
+/* ---------- Candlelight: a warm pool of light on a dark ground ---------- */
+
+.candlelit {
+  background:
+    radial-gradient(ellipse at var(--flame, 22% 28%), rgb(240 196 120 / 0.11), transparent 55%),
+    radial-gradient(ellipse at var(--flame, 22% 28%), rgb(240 196 120 / 0.06), transparent 30%),
+    var(--candle-ground, var(--bg));
+}
+
+/* ---------- Relic: a museum photograph in chiaroscuro ---------- */
+
+.relic {
+  position: relative;
+  margin: 0;
+  padding: 30px 30px 44px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  --corner: 34px;
+  --frame-inset: 18px;
+}
+
+.relic::before {
+  content: '';
+  position: absolute;
+  inset: var(--frame-inset);
+  border: 1px solid rgb(214 174 74 / 0.45);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.relic-media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--ratio, 4 / 3);
+  background: #05070a;
+}
+
+.relic-media > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: var(--fit, cover);
+  object-position: var(--focus, 50% 50%);
+  filter: contrast(1.08) brightness(0.9) saturate(0.88);
+}
+
+/* Raking light from the upper left, falling off into a deep vignette */
+.relic-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--light, 34% 20%), rgb(255 236 190 / 0.12), transparent 48%),
+    radial-gradient(ellipse 80% 75% at 50% 45%, transparent 40%, rgb(3 5 8 / 0.82) 100%);
+}
+
+.relic-media > ad-kintsugi.overlay {
+  z-index: 1;
+}
+
+.relic figcaption {
+  position: relative;
+  z-index: 2;
+  margin-top: 16px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.relic figcaption b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--marble);
+  font: 500 20px/1.25 var(--display);
+}
+
+.relic figcaption a {
+  color: var(--gold2);
+}
+
+/* Placeholder state, used until an image is in place */
+.relic-media.is-empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px;
+}
+
+/* <ad-seigaiha>: wave pattern (spec §4.6). --sgh-fill must match the surface behind it. */
+ad-seigaiha {
+  --sgh-fill: var(--deep);
+  --sgh-alpha: 0.28;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 64px;
+  display: block;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+ad-seigaiha > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+ad-seigaiha circle {
+  fill: var(--sgh-fill);
+  stroke: var(--gold);
+  stroke-opacity: var(--sgh-alpha);
+  stroke-width: 0.9;
+}
+
+/* Backdrop: fixed behind the page, faint at the top (where headings sit) and fuller towards the foot. */
+ad-seigaiha[variant='backdrop'] {
+  --sgh-fill: var(--bg);
+  --sgh-alpha: 0.16;
+  position: fixed;
+  inset: 0;
+  width: auto;
+  height: auto;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.5) 45%, #000 100%);
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.18) 0%, rgb(0 0 0 / 0.5) 45%, #000 100%);
+}

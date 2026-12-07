@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0a0e16" />
+    <meta name="robots" content="noindex" />
+    <title>Component library · Ashton Dy</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap"
+    />
+    <link rel="stylesheet" href="/src/styles/main.css" />
+    <link rel="stylesheet" href="/src/styles/components.css" />
+    <link rel="stylesheet" href="/src/styles/gallery.css" />
+    <script type="module" src="/src/gallery.js"></script>
+  </head>
+  <body>
+    <nav class="nav" aria-label="Primary">
+      <div class="nav-in">
+        <a class="brand" href="/" aria-label="Ashton Dy, home">
+          <svg class="seal" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><use href="#seal" /></svg>
+          <span>Ashton <b>Dy</b></span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#light">Light</a></li>
+          <li><a href="#lacquer">Lacquer</a></li>
+          <li><a href="#ornament">Ornament</a></li>
+          <li><a href="#textures">Textures</a></li>
+          <li><a href="#relics">Relics</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <header class="section g-intro">
+      <div class="wrap">
+        <h1>Component library</h1>
+        <ad-rule class="g-intro-rule"></ad-rule>
+        <p class="g-lede">
+          Lacquer, gold leaf and dramatic light: reusable pieces for the site, joining imperial East Asian craft
+          with Baroque gilding. Every drawn piece is generated SVG. It redraws at its real size, takes a
+          <code>seed</code> so it always draws the same, and stays still for visitors who prefer reduced motion.
+        </p>
+        <p class="note">
+          Load <code>src/components/index.js</code> plus <code>main.css</code> and <code>components.css</code> on any
+          page to use these.
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <!-- ===================== Light ===================== -->
+      <section class="section" id="light" aria-labelledby="light-h">
+        <div class="wrap">
+          <h2 id="light-h">Light</h2>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Glory <span>&lt;ad-glory&gt;</span></h3>
+              <p>
+                The gilded burst from Bernini's Cathedra Petri: tapered bronze spikes, alternating long and short,
+                with fine rays drawing outward from a bright core. Use one at a time, behind a heading or as a
+                section crest.
+              </p>
+              <dl class="g-attrs">
+                <dt>origin</dt><dd><code>center</code> · <code>top</code> · <code>bottom</code> (half burst)</dd>
+                <dt>rays</dt><dd>major rays, default 28</dd>
+                <dt>seed</dt><dd>any integer</dd>
+              </dl>
+              <pre><code>&lt;ad-glory seed="3"&gt;&lt;/ad-glory&gt;
+&lt;ad-glory origin="top" rays="24"&gt;&lt;/ad-glory&gt;</code></pre>
+            </div>
+            <div class="g-demo g-demo-row">
+              <ad-glory seed="3" class="g-glory"></ad-glory>
+              <ad-glory seed="5" origin="top" rays="24" class="g-glory-half"></ad-glory>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Gold-leaf brushstroke <span>&lt;ad-brushstroke&gt;</span></h3>
+              <p>
+                A single loaded stroke of gold leaf that splits into bristles at its trailing end, with the same
+                crinkled texture as the hero's wing. Use it as an underline accent for a display heading.
+              </p>
+              <dl class="g-attrs">
+                <dt>direction</dt><dd><code>ltr</code> · <code>rtl</code></dd>
+                <dt>seed</dt><dd>any integer</dd>
+              </dl>
+              <pre><code>&lt;h2&gt;Selected work&lt;/h2&gt;
+&lt;ad-brushstroke seed="2" style="width:260px"&gt;&lt;/ad-brushstroke&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <div class="g-heading-demo">
+                <p class="g-fake-h2">Selected work</p>
+                <ad-brushstroke seed="2" class="g-stroke"></ad-brushstroke>
+              </div>
+              <ad-brushstroke seed="9" direction="rtl" class="g-stroke-wide"></ad-brushstroke>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Lacquer ===================== -->
+      <section class="section section-deep" id="lacquer" aria-labelledby="lacquer-h">
+        <div class="wrap">
+          <h2 id="lacquer-h">Lacquer and enamel</h2>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Kintsugi <span>&lt;ad-kintsugi&gt;</span></h3>
+              <p>
+                Cracks mended in gold: hidden structure revealed. Each seam draws in as a bright line, then fills
+                with gold. Lay it on black lacquer or celadon, or use <code>surface="none"</code> with
+                <code>class="overlay"</code> to mend a photo or panel.
+              </p>
+              <dl class="g-attrs">
+                <dt>surface</dt><dd><code>lacquer</code> · <code>celadon</code> · <code>none</code></dd>
+                <dt>density</dt><dd>0.2–3, default 1</dd>
+                <dt>seed</dt><dd>any integer</dd>
+              </dl>
+              <pre><code>&lt;ad-kintsugi seed="4"&gt;&lt;/ad-kintsugi&gt;
+&lt;ad-kintsugi surface="celadon" density="1.4"&gt;&lt;/ad-kintsugi&gt;
+
+&lt;!-- over anything positioned --&gt;
+&lt;ad-kintsugi class="overlay" surface="none"&gt;&lt;/ad-kintsugi&gt;</code></pre>
+            </div>
+            <div class="g-demo g-demo-row">
+              <ad-kintsugi seed="4" label="Black lacquer panel mended with gold seams"></ad-kintsugi>
+              <ad-kintsugi seed="8" surface="celadon" density="1.4" label="Celadon glaze mended with gold seams"></ad-kintsugi>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Maki-e <span>&lt;ad-makie&gt;</span></h3>
+              <p>
+                Sprinkled gold dust on black lacquer, dense at one edge and thinning in a soft gradation, with a few
+                larger cut flakes. A quiet background for a header, a card or a panel. It never animates.
+              </p>
+              <dl class="g-attrs">
+                <dt>from</dt><dd><code>bottom</code> · <code>top</code> · <code>left</code> · <code>right</code> · <code>corner</code></dd>
+                <dt>density</dt><dd>0.3–3, default 1</dd>
+                <dt>surface</dt><dd><code>lacquer</code> · <code>none</code></dd>
+              </dl>
+              <pre><code>&lt;ad-makie from="corner" seed="6"&gt;&lt;/ad-makie&gt;</code></pre>
+            </div>
+            <div class="g-demo g-demo-row">
+              <ad-makie seed="6" from="corner"></ad-makie>
+              <ad-makie seed="7" from="bottom" density="1.6"></ad-makie>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Cloisonné <span>&lt;ad-cloisonne&gt;</span></h3>
+              <p>
+                Cracked-ice cloisonné: gold wire cells over muted lapis and teal enamel, with plum blossoms scattered
+                across the ice. Best as a narrow band between major zones, used once per page.
+              </p>
+              <dl class="g-attrs">
+                <dt>cell</dt><dd>target cell size in px, default 56</dd>
+                <dt>blossoms</dt><dd>count; <code>0</code> for none</dd>
+              </dl>
+              <pre><code>&lt;ad-cloisonne seed="2" style="height:120px"&gt;&lt;/ad-cloisonne&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <ad-cloisonne seed="2" class="g-band"></ad-cloisonne>
+              <ad-cloisonne seed="12" cell="34" blossoms="0" class="g-band-thin"></ad-cloisonne>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Ornament ===================== -->
+      <section class="section" id="ornament" aria-labelledby="orn-h">
+        <div class="wrap">
+          <h2 id="orn-h">Ornament</h2>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Icons <span>&lt;ad-icon&gt;</span></h3>
+              <p>
+                Thin gold line icons for imperial and scholarly motifs. They take <code>color</code> and
+                <code>--icon-size</code>, and stay decorative unless you give them a <code>label</code>.
+              </p>
+              <pre><code>&lt;ad-icon name="armillary"&gt;&lt;/ad-icon&gt;
+&lt;ad-icon name="ruyi" label="Ruyi cloud" style="--icon-size:32px"&gt;&lt;/ad-icon&gt;</code></pre>
+            </div>
+            <ul class="g-icons">
+              <li><ad-icon name="ruyi"></ad-icon><span>ruyi</span><small>Ruyi cloud head</small></li>
+              <li><ad-icon name="cloud-collar"></ad-icon><span>cloud-collar</span><small>Yunjian cloud collar</small></li>
+              <li><ad-icon name="endless-knot"></ad-icon><span>endless-knot</span><small>Endless knot</small></li>
+              <li><ad-icon name="armillary"></ad-icon><span>armillary</span><small>Armillary sphere</small></li>
+              <li><ad-icon name="dougong"></ad-icon><span>dougong</span><small>Roof bracket set</small></li>
+              <li><ad-icon name="gongshi"></ad-icon><span>gongshi</span><small>Scholar's rock</small></li>
+              <li><ad-icon name="inkstone"></ad-icon><span>inkstone</span><small>Inkstone</small></li>
+              <li><ad-icon name="brush-rest"></ad-icon><span>brush-rest</span><small>Mountain brush rest</small></li>
+              <li><ad-icon name="glory"></ad-icon><span>glory</span><small>Glory</small></li>
+            </ul>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Ornament rule <span>&lt;ad-rule&gt;</span></h3>
+              <p>The arrow-tipped divider with the diamond and plum blossom. It fills its container's width.</p>
+              <pre><code>&lt;ad-rule style="max-width:420px"&gt;&lt;/ad-rule&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <ad-rule></ad-rule>
+              <ad-rule class="g-rule-short"></ad-rule>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Seigaiha waves <span>&lt;ad-seigaiha&gt;</span></h3>
+              <p>
+                Overlapping wave rings in faint gold. By default it is a 64px strip along the bottom of its
+                positioned parent, faded at both ends. With <code>variant="backdrop"</code> it becomes a fixed
+                layer behind the whole page, as on every page except the home page. Set <code>--sgh-fill</code> to
+                the colour of the surface behind it.
+              </p>
+              <pre><code>&lt;ad-seigaiha&gt;&lt;/ad-seigaiha&gt;
+&lt;ad-seigaiha variant="backdrop"&gt;&lt;/ad-seigaiha&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <div class="g-sgh-demo"><ad-seigaiha></ad-seigaiha></div>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Leiwen frame <span>.framed</span></h3>
+              <p>
+                Any element with <code>class="framed"</code> receives four key corners. Set <code>--corner</code>
+                and <code>--frame-inset</code> so the corner lines meet the hairline.
+              </p>
+              <pre><code>&lt;div class="card framed"&gt;…&lt;/div&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <div class="card framed g-frame-demo">
+                <div class="card-body">
+                  <h3 class="card-title">Framed panel</h3>
+                  <p class="placeholder">Corners are injected by the component library on load.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Textures ===================== -->
+      <section class="section section-deep" id="textures" aria-labelledby="tex-h">
+        <div class="wrap">
+          <h2 id="tex-h">Textures</h2>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Silk damask <span>.silk</span></h3>
+              <p>
+                A tone-on-tone ground: a fine twill weave under a lozenge lattice of cloud medallions, at a few
+                percent opacity. Body text stays fully legible on it. Set <code>--silk-ground</code> to change the
+                base colour.
+              </p>
+              <pre><code>&lt;section class="section silk"&gt;…&lt;/section&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <div class="silk g-swatch">
+                <p>Body text sits directly on the silk ground and keeps its contrast.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Candlelight <span>.candlelit</span></h3>
+              <p>
+                A warm pool of light on a dark ground, like a candlelit still life. Move the flame with
+                <code>--flame</code>; set the ground with <code>--candle-ground</code>.
+              </p>
+              <pre><code>&lt;section class="candlelit" style="--flame: 80% 20%"&gt;…&lt;/section&gt;</code></pre>
+            </div>
+            <div class="g-demo">
+              <div class="candlelit g-swatch">
+                <p>Light falls from the upper left and fades into the dark.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===================== Relics ===================== -->
+      <section class="section" id="relics" aria-labelledby="relics-h">
+        <div class="wrap">
+          <h2 id="relics-h">Relics</h2>
+
+          <article class="g-item">
+            <div class="g-text">
+              <h3>Relic frame <span>.relic</span></h3>
+              <p>
+                A public-domain museum photograph shown in chiaroscuro: raking light from the upper left, a deep
+                vignette and a Leiwen frame. The caption carries the object, date, collection and licence.
+                <code>--ratio</code>, <code>--fit</code>, <code>--focus</code> and <code>--light</code> tune it.
+              </p>
+              <pre><code>&lt;figure class="relic framed"&gt;
+  &lt;div class="relic-media" style="--ratio: 4/3"&gt;
+    &lt;img src="/relics/makie-writing-box.jpg" alt="…" loading="lazy"&gt;
+  &lt;/div&gt;
+  &lt;figcaption&gt;
+    &lt;b&gt;Writing box with woodcutter&lt;/b&gt;
+    Japan, Edo period. The Met, CC0.
+  &lt;/figcaption&gt;
+&lt;/figure&gt;</code></pre>
+              <p class="note g-credit-note">
+                Images are CC0 or public domain, mirrored on Wikimedia Commons. Each caption links to its source.
+                Sourcing notes: <code>docs/assets.md</code>.
+              </p>
+            </div>
+          </article>
+
+          <div class="g-relics">
+            <figure class="relic framed">
+              <div class="relic-media" style="--ratio: 4/3; --focus: 62% 45%">
+                <img
+                  src="/relics/kintsugi-tea-bowl.jpg"
+                  alt="A pale stoneware tea bowl with inlaid white rings, its cracks and chipped rim mended with gold lacquer."
+                  loading="lazy"
+                  width="1600"
+                  height="1097"
+                />
+              </div>
+              <figcaption>
+                <b>Tea bowl with gold-lacquer repairs</b>
+                Korea, Joseon dynasty, 16th century, buncheong ware. Ethnological Museum, Berlin.
+                <a href="https://commons.wikimedia.org/wiki/File:Tea_bowl,_Korea,_Joseon_dynasty,_16th_century_AD,_Mishima-hakeme_type,_buncheong_ware,_stoneware_with_white_engobe_and_translucent,_greenish-gray_glaze,_gold_lacquer_-_Ethnological_Museum,_Berlin_-_DSC02061.JPG" rel="noreferrer">Photo, CC0</a>
+              </figcaption>
+            </figure>
+
+            <figure class="relic framed">
+              <div class="relic-media" style="--ratio: 4/3">
+                <img
+                  src="/relics/makie-writing-box.jpg"
+                  alt="A black lacquer writing box; on its lid a woodcutter in gold and mother-of-pearl walks across a gold hillside."
+                  loading="lazy"
+                  width="1600"
+                  height="1200"
+                />
+              </div>
+              <figcaption>
+                <b>Writing box (suzuribako) with woodcutter</b>
+                Attributed to Ogata Kōrin. Japan, Edo period. The Metropolitan Museum of Art.
+                <a href="https://commons.wikimedia.org/wiki/File:%E6%A9%85%E5%A4%AB%E8%92%94%E7%B5%B5%E7%A1%AF%E7%AE%B1-Writing_Box_(Suzuribako)_with_Woodcutter_MET_DP271826.jpg" rel="noreferrer">Photo, CC0</a>
+              </figcaption>
+            </figure>
+
+            <figure class="relic framed">
+              <div class="relic-media" style="--ratio: 4/3">
+                <img
+                  src="/relics/cloisonne-candlesticks.jpg"
+                  alt="A pair of candlesticks, each a white enamelled crane with spread gilt wings standing in an enamelled dish of waves."
+                  loading="lazy"
+                  width="1600"
+                  height="1201"
+                />
+              </div>
+              <figcaption>
+                <b>Pair of candlesticks</b>
+                Cloisonné enamel. China, Qing dynasty, Qianlong period. The Metropolitan Museum of Art.
+                <a href="https://commons.wikimedia.org/wiki/File:Candlesticks_Qianlong_period.jpg" rel="noreferrer">Photo, CC0</a>
+              </figcaption>
+            </figure>
+
+            <figure class="relic framed">
+              <div class="relic-media" style="--ratio: 3 / 2; --focus: 50% 38%">
+                <img
+                  src="/relics/beijing-observatory-1874.jpg"
+                  alt="Sepia photograph of the Beijing observatory: armillary spheres and other bronze instruments on top of a brick wall."
+                  loading="lazy"
+                  width="1243"
+                  height="1024"
+                />
+              </div>
+              <figcaption>
+                <b>The observatory, showing an armillary sphere and other instruments</b>
+                Beijing, 1874. World Digital Library.
+                <a href="https://commons.wikimedia.org/wiki/File:The_Observatory_Showing_Armillary_Sphere_and_Other_Astronomical_Instruments,_Beijing,_1874_WDL2121.png" rel="noreferrer">Photo, public domain</a>
+              </figcaption>
+            </figure>
+
+            <figure class="relic framed">
+              <div class="relic-media" style="--ratio: 3 / 4; --focus: 50% 35%">
+                <img
+                  src="/relics/bernini-faun.jpg"
+                  alt="Marble sculpture: a faun reaching up into a vine-laden tree while children cling to it and to him."
+                  loading="lazy"
+                  width="1190"
+                  height="1600"
+                />
+              </div>
+              <figcaption>
+                <b>Bacchanal: A Faun Teased by Children</b>
+                Gian Lorenzo Bernini, marble. The Metropolitan Museum of Art.
+                <a href="https://commons.wikimedia.org/wiki/File:Bacchanal-_A_Faun_Teased_by_Children_MET_DP248148.jpg" rel="noreferrer">Photo, CC0</a>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

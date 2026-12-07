@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head.html -->
+    <meta name="description" content="Ashton Dy: education, research, industry work, publications and involvement." />
+    <title>Experience · Ashton Dy</title>
+    <script type="module" src="/src/pages/experience.js"></script>
+  </head>
+  <body>
+    <ad-seigaiha variant="backdrop"></ad-seigaiha>
+    <!-- @include skip.html -->
+
+    <main id="main" class="page">
+      <!-- @include tabs.html -->
+      <header class="page-head">
+        <h1>Experience</h1>
+        <ad-rule class="page-rule"></ad-rule>
+        <p>Education, research, industry work, publications, and campus involvement.</p>
+      </header>
+
+      <div class="page-body exp-layout">
+        <aside class="exp-aside">
+          <nav aria-label="Experience sections">
+            <ul class="exp-nav" id="exp-nav"></ul>
+          </nav>
+        </aside>
+        <div class="exp-body" id="exp-body"></div>
+      </div>
+
+      <!-- Placed beside the Research entries by src/pages/experience.js -->
+      <template id="research-relic">
+        <figure class="relic framed section-relic">
+          <div class="relic-media" style="--ratio: 3 / 2; --focus: 50% 38%">
+            <img
+              src="/relics/beijing-observatory-1874.jpg"
+              alt="Sepia photograph of the Beijing observatory: armillary spheres and other bronze instruments on top of a brick wall."
+              loading="lazy"
+              width="1243"
+              height="1024"
+            />
+          </div>
+          <figcaption>
+            <b>The Beijing observatory, 1874</b>
+            Armillary sphere and other instruments. World Digital Library.
+            <a href="https://commons.wikimedia.org/wiki/File:The_Observatory_Showing_Armillary_Sphere_and_Other_Astronomical_Instruments,_Beijing,_1874_WDL2121.png" rel="noreferrer">Photo, public domain</a>
+          </figcaption>
+        </figure>
+      </template>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,219 @@
+/* Layout for the component gallery page only. */
+
+code {
+  font: 13px/1.5 ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--gold2);
+}
+
+pre {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  overflow-x: auto;
+  background: #070a10;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+pre code {
+  color: var(--ink);
+}
+
+.g-intro {
+  padding-bottom: clamp(24px, 4vw, 48px);
+}
+
+.g-intro h1 {
+  font-size: clamp(48px, 7vw, 88px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.g-intro-rule {
+  max-width: 420px;
+  margin: 22px 0 18px;
+}
+
+.g-lede {
+  max-width: 68ch;
+  margin-bottom: 10px;
+}
+
+.g-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+  padding: clamp(28px, 4vw, 48px) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.g-item:last-child {
+  border-bottom: 0;
+}
+
+.g-item > * {
+  min-width: 0;
+}
+
+.g-item h3 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin-bottom: 10px;
+}
+
+.g-item h3 span {
+  display: block;
+  margin-top: 4px;
+  font: 13px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--gold);
+}
+
+.g-attrs {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 16px;
+  margin: 16px 0 0;
+  font-size: 14px;
+}
+
+.g-attrs dt {
+  font: 13px/1.6 ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--gold2);
+}
+
+.g-attrs dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.g-demo {
+  display: grid;
+  gap: 20px;
+}
+
+.g-demo-row {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+}
+
+.g-demo-row > * {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.g-glory,
+.g-glory-half {
+  border: 0 !important;
+}
+
+.g-heading-demo {
+  padding: 8px 0;
+}
+
+.g-fake-h2 {
+  font: 500 clamp(36px, 4.4vw, 52px) / 1.05 var(--display);
+  color: var(--marble);
+}
+
+.g-stroke {
+  width: min(300px, 80%);
+  margin-top: 6px;
+}
+
+.g-stroke-wide {
+  width: 100%;
+}
+
+.g-band {
+  height: 140px;
+  aspect-ratio: auto;
+  border-radius: 3px;
+}
+
+.g-band-thin {
+  height: 56px;
+  aspect-ratio: auto;
+  border-radius: 3px;
+}
+
+.g-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.g-icons li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  text-align: center;
+  --icon-size: 56px;
+}
+
+.g-icons span {
+  font: 13px/1.4 ui-monospace, 'SF Mono', Menlo, monospace;
+  color: var(--gold2);
+}
+
+.g-icons small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.g-rule-short {
+  max-width: 320px;
+}
+
+.g-frame-demo .card-body {
+  padding-top: 44px;
+}
+
+.g-swatch {
+  min-height: 220px;
+  display: flex;
+  align-items: flex-end;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+
+.g-relics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  align-items: start;
+  gap: 24px;
+  margin-top: clamp(8px, 2vw, 24px);
+}
+
+.g-credit-note {
+  margin-top: 14px;
+}
+
+@media (max-width: 900px) {
+  .g-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .g-demo-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.g-sgh-demo {
+  position: relative;
+  height: 120px;
+  background: var(--deep);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  overflow: hidden;
+}

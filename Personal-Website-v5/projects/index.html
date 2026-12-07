@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- @include head.html -->
+    <meta name="description" content="Projects by Ashton Dy across software, machine learning, computational chemistry and systems." />
+    <title>Projects · Ashton Dy</title>
+    <script type="module" src="/src/pages/projects.js"></script>
+  </head>
+  <body>
+    <ad-seigaiha variant="backdrop"></ad-seigaiha>
+    <!-- @include skip.html -->
+
+    <main id="main" class="page">
+      <!-- @include tabs.html -->
+      <header class="page-head">
+        <h1>Projects</h1>
+        <ad-rule class="page-rule"></ad-rule>
+        <p>Selected work across software, ML, chemistry, and systems.</p>
+      </header>
+
+      <div class="page-body">
+        <div class="filters" role="group" aria-label="Project categories" id="project-filters"></div>
+
+        <div class="proj-layout">
+          <ul class="proj-list" id="project-list" aria-label="Projects"></ul>
+          <article class="proj-detail card framed">
+            <div id="project-detail" aria-live="polite"></div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
