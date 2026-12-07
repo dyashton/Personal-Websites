@@ -14,4 +14,6 @@
     <link rel="stylesheet" href="/src/styles/pages.css" />
     <script>
       document.documentElement.classList.add('js')
+      // never leave a page hidden if its script is slow or fails (see src/site.js)
+      setTimeout(() => document.documentElement.classList.add('ready'), 1500)
     </script>

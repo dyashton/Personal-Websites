@@ -14,12 +14,23 @@
 
 /* ---------- Tabs: the site's only navigation, at the top of each page's main content ---------- */
 
+/* The tabs sit at the same height on every page; on desktop that is inside the home frame */
+:root {
+  --tabs-top: clamp(10px, 2vw, 20px);
+}
+
+@media (min-width: 900px) {
+  :root {
+    --tabs-top: 54px;
+  }
+}
+
 .tabs {
   position: relative;
   z-index: 2;
   max-width: calc(var(--max) + 2 * var(--pad-x));
   margin: 0 auto;
-  padding: clamp(10px, 2vw, 20px) var(--pad-x) 0;
+  padding: var(--tabs-top) var(--pad-x) 0;
 }
 
 .tabs ul {
@@ -91,7 +102,7 @@
     top: 0;
     left: 0;
     right: 0;
-    padding: 54px 0 0;
+    padding-inline: 0;
   }
 }
 
@@ -233,76 +244,25 @@ body.home {
   overflow: visible;
 }
 
-.hero-scene .hero-dust {
-  pointer-events: none;
-}
-
-.ray-box {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* The frame gives way to the sun: from the middle of the top and right edges it fades out
-   towards the top-right corner */
-.home .hero-frame {
-  -webkit-mask-image: radial-gradient(50% 50% at 100% 0, transparent, #000), radial-gradient(50% 50% at 0 100%, transparent, #000);
-  mask-image: radial-gradient(50% 50% at 100% 0, transparent, #000), radial-gradient(50% 50% at 0 100%, transparent, #000);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
-/* The frame's lines and fretwork (src/js/frame.js) */
+/* The frame's lines and fretwork are painted on a canvas (src/js/frame.js) */
 .hero-frame > .frame-sides {
   position: absolute;
   inset: 0;
   transform: none;
 }
 
-.fl,
-.fr-corner,
-.fr {
-  position: absolute;
+.frame-sides > canvas {
+  position: absolute; /* placed along each edge by frame.js */
 }
 
-.fl {
-  background: #d6ae4a;
-}
-
-.fr {
-  top: 0;
-  left: 0;
-  overflow: hidden;
-}
-
-.fr > svg {
-  display: block;
+.home .hero-frame > :is(.corner.tr, .corner.bl) {
+  opacity: 0.15;
 }
 
 /* The sun's face (wing.js: sun) sits over the feathers' roots */
-.hero-scene .hero-wing > svg.sun-face,
-.hero-scene .hero-wing > svg.sun-cells,
-.hero-wing .sun-glint {
+.hero-scene .hero-wing > svg.sun-face {
   position: absolute;
   inset: auto;
-}
-
-.hero-scene .hero-wing > svg.sun-cells {
-  opacity: 0.24; /* no blend modes on the sun's layers: they dropped frames */
-}
-
-.hero-wing .sun-glint {
-  border-radius: 50%;
-  background: repeating-conic-gradient(
-    from 0deg,
-    rgb(255 240 200 / 0) 0deg,
-    rgb(255 240 200 / 0.32) 4deg,
-    rgb(255 240 200 / 0) 9deg,
-    rgb(255 240 200 / 0) 23deg
-  );
-  -webkit-mask-image: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.5) 45%, transparent 70%);
-  mask-image: radial-gradient(closest-side, #000 20%, rgb(0 0 0 / 0.5) 45%, transparent 70%);
-  opacity: 0.28;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -311,48 +271,9 @@ body.home {
     will-change: transform, opacity;
   }
 
-  .ray-layer {
-    animation:
-      ray-breathe var(--dur, 7s) ease-in-out var(--del, 0s) infinite alternate,
-      ray-in 1.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--start, 0s) backwards;
-    will-change: transform, opacity;
-  }
-
   .sun-face {
     animation: sun-turn 150s linear infinite;
     will-change: transform;
-  }
-
-  .sun-cells {
-    animation: sun-turn 95s linear infinite reverse;
-    will-change: transform;
-  }
-
-  .sun-glint {
-    animation: sun-turn 110s linear infinite;
-    will-change: transform;
-  }
-
-  .mote {
-    animation: mote-fall var(--dur, 20s) linear var(--del, 0s) infinite;
-  }
-}
-
-@keyframes ray-breathe {
-  from {
-    transform: scale(var(--in, 0.95));
-  }
-
-  to {
-    transform: scale(1);
-  }
-}
-
-/* On load each layer reaches out from the sun (`scale`, so it composes with the breathing) */
-@keyframes ray-in {
-  from {
-    scale: 0.45;
-    opacity: 0;
   }
 }
 
@@ -372,27 +293,6 @@ body.home {
   to {
     transform: scale(var(--grow, 1.04)) rotate(var(--tilt, 0.6deg));
     opacity: 1;
-  }
-}
-
-/* A fleck drifts down a short way, fading in and out, then starts over */
-@keyframes mote-fall {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-
-  15% {
-    opacity: var(--o, 1);
-  }
-
-  80% {
-    opacity: var(--o, 1);
-  }
-
-  100% {
-    transform: translate(var(--drift, 0), var(--fall, 120px));
-    opacity: 0;
   }
 }
 
@@ -804,6 +704,22 @@ body.home {
   }
 }
 
+/* Desktop: the section list never moves; it holds the vertical middle of the window.
+   No `left`, so it keeps its own column. Needs a window tall enough for all eight links. */
+@media (min-width: 900px) and (min-height: 440px) {
+  .exp-nav {
+    position: fixed;
+    top: 50%;
+    width: 200px;
+    translate: 0 -50%;
+  }
+
+  /* a moved ancestor would capture the fixed list, so this page only fades (no slide) */
+  html.js .page > .exp-layout {
+    translate: none;
+  }
+}
+
 /* ---------- Credentials ---------- */
 
 .cred-layout {
@@ -904,7 +820,7 @@ a.doc-frame:hover {
 .contact-page .contact-rays {
   position: absolute;
   /* under the fret band, which sits under the tabs (their padding + 44px row) */
-  top: calc(clamp(10px, 2vw, 20px) + 44px + 22px);
+  top: calc(var(--tabs-top) + 44px + 22px);
   left: 0;
   width: 100%;
   height: clamp(72px, 11vw, 136px);
@@ -1176,147 +1092,34 @@ html.js .home.loading .hero * {
   animation-play-state: paused !important;
 }
 
-/* The ground (cracks and glow) is uncovered by a soft edge moving left to right. The box slides in
-   while the picture inside slides the other way by the same amount, so the picture stays put and
-   only the edge moves: composited, nothing is repainted. The box is 125% wide to hold the soft edge. */
+/* The ground (cracks and glow) simply fades in. (A left-to-right sweep needed a mask over two moving
+   full-screen layers, and ran while the frame was being drawn.) */
 .ground-wipe {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 125%;
-  -webkit-mask-image: linear-gradient(90deg, #000 80%, transparent);
-  mask-image: linear-gradient(90deg, #000 80%, transparent);
-}
-
-.hero-scene .ground-wipe > svg {
-  width: 80%;
+  inset: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .ground-wipe {
-    animation: wipe-box 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.4s both;
-  }
-
-  .ground-wipe > svg {
-    animation: wipe-art 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.4s both;
+    animation: ground-in 2.4s ease-in-out 0.4s backwards;
   }
 }
 
-@keyframes wipe-box {
+@keyframes ground-in {
   from {
-    transform: translateX(-80%);
     opacity: 0;
   }
-
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
 }
 
-@keyframes wipe-art {
-  from {
-    transform: translateX(100%);
-  }
-
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* The frame draws in at 1.5s, as the sun and rays settle, while the cracks are still sweeping in. Its lines are
-   built in frame.js (so they can draw), not the .hero-frame borders. */
+/* The frame draws in at 1.5s (frame.js), not as the .hero-frame borders; its corner pieces fade in with it */
 .home .hero-frame::before,
 .home .hero-frame::after {
   content: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 2s in all from 1.5s: top and left first, then right and bottom carry on to the far corner */
-  html.js .home:not(.drawn) .fl-top,
-  html.js .home:not(.drawn) .fl-left {
-    transform-origin: 0 0;
-    animation: 1s cubic-bezier(0.5, 0, 1, 1) 1.5s both;
-  }
-
-  html.js .home:not(.drawn) .fl-right,
-  html.js .home:not(.drawn) .fl-bottom {
-    transform-origin: 0 0;
-    animation: 1s cubic-bezier(0, 0, 0.5, 1) 2.5s both;
-  }
-
-  html.js .home:not(.drawn) :is(.fl-top, .fl-bottom) {
-    animation-name: grow-x;
-  }
-
-  html.js .home:not(.drawn) :is(.fl-left, .fl-right) {
-    animation-name: grow-y;
-  }
-
-  /* fretwork: the box and its art slide opposite ways, so the art stays put and is uncovered */
-  html.js .home:not(.drawn) .fr {
-    animation: 2s cubic-bezier(0.45, 0.05, 0.4, 1) 1.5s both;
-  }
-
-  html.js .home:not(.drawn) .fr > svg {
-    animation: 2s cubic-bezier(0.45, 0.05, 0.4, 1) 1.5s both;
-  }
-
-  html.js .home:not(.drawn) .fr-x {
-    animation-name: slide-x;
-  }
-
-  html.js .home:not(.drawn) .fr-x > svg {
-    animation-name: slide-x-back;
-  }
-
-  html.js .home:not(.drawn) .fr-y {
-    animation-name: slide-y;
-  }
-
-  html.js .home:not(.drawn) .fr-y > svg {
-    animation-name: slide-y-back;
-  }
-
   html.js .home:not(.drawn) .hero-frame > :not(.frame-sides) {
     animation: frame-fade 0.7s ease-out 1.5s backwards;
-  }
-}
-
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes slide-x {
-  from {
-    transform: translateX(-100%);
-  }
-}
-
-@keyframes slide-x-back {
-  from {
-    transform: translateX(100%);
-  }
-}
-
-@keyframes slide-y {
-  from {
-    transform: translateY(-100%);
-  }
-}
-
-@keyframes slide-y-back {
-  from {
-    transform: translateY(100%);
   }
 }
 
@@ -1330,7 +1133,6 @@ html.js .home.loading .hero * {
 @media (prefers-reduced-motion: no-preference) {
   .hero-wing {
     animation: sun-grow 2s cubic-bezier(0.2, 0.7, 0.2, 1) 0.1s backwards;
-    will-change: scale, opacity;
   }
 }
 
@@ -1356,43 +1158,54 @@ html.js .home.loading .hero * {
   }
 }
 
-/* The cracks breathe: the ground layer swells and brightens very slowly (`scale` and opacity,
-   composited, so nothing is repainted) once the sweep has uncovered it */
+/* The cracks breathe: the ground layer dims and brightens very slowly (opacity only,
+   composited, so nothing is repainted or shimmers) once it has faded in */
 @media (prefers-reduced-motion: no-preference) {
   .ground-wipe > svg {
-    animation:
-      wipe-art 3.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.4s both,
-      ground-breathe 7s ease-in-out 3.6s infinite alternate;
-    will-change: transform, scale, opacity;
+    animation: ground-breathe 7s ease-in-out 3.6s infinite alternate;
+    will-change: opacity;
   }
 }
 
 @keyframes ground-breathe {
   to {
-    scale: 1.018;
-    opacity: 0.6;
+    opacity: 0.65;
   }
 }
 
-/* The second sun is softer than the first. Faded piece by piece, inside each layer: opacity on the
-   whole .sun-two group made the browser recombine every layer each frame and dropped frames. */
-.sun-two .ray-layer > g {
-  opacity: 0.62;
-}
-
 .sun-two .hero-wing svg.leaf > g {
-  opacity: 0.5;
+  opacity: 0.32;
 }
 
 .sun-two .hero-wing svg.sun-face > g {
-  opacity: 0.55;
+  opacity: 0.43;
 }
 
-.sun-two .hero-wing > svg.sun-cells {
-  opacity: 0.14;
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.sun-two .hero-wing .sun-glint {
-  opacity: 0.16;
-}
+/* ---------- Page load: no pop-in, no flash between pages ----------
+   The tabs stay put; everything under them fades up once it is built (src/site.js). */
 
+@media (prefers-reduced-motion: no-preference) {
+  /* crossfade from one page to the next, where the browser can */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .page > :not(.tabs) {
+    transition:
+      opacity 0.5s ease,
+      translate 0.5s ease;
+  }
+
+  html.js:not(.ready) .page > :not(.tabs) {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}

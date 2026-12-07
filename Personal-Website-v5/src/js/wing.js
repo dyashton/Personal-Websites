@@ -1,7 +1,7 @@
 // The gold-leaf wing (the hero's "sun") and the gold dust that falls from it.
 //
-// Each feather is its own small <svg>, sized to the feather, carrying the #leaf filter. The
-// browser can then animate each one as a composited layer (CSS transform/opacity: the
+// Each row of feathers is one <svg> carrying the #leaf filter. The
+// browser can then animate each row as a composited layer (CSS transform/opacity: the
 // "breathing"), so the filter is rasterised once rather than re-run every frame.
 // The dust is a separate <svg> of plain flecks that drift down (CSS), so its motion never
 // repaints the rays.
@@ -38,41 +38,36 @@ function feathers(R, W, H) {
       const bend = R.range(-0.07, 0.07) * len
       const streakJitter = R.range(-0.15, 0.15) * w
       const streakW = r1(R.range(0.7, 1.2) * 10) / 10
-      out.push({ px, py, a, len, w, bend, streakW, streakJitter, alpha: row.alpha })
+      out.push({ px, py, a, len, w, bend, streakW, streakJitter, alpha: row.alpha, row: rows.indexOf(row) })
     }
   }
   return out
 }
 
-/** Build one feather as its own <svg>, positioned over the scene in scene pixels. */
-function featherSvg(f, i, R) {
+/** A row of feathers in one <svg>: it breathes as a whole (one layer; 21 separate ones stuttered). */
+function rowSvg(list, R, W, H) {
+  const { px, py, L } = wingGeom(W, H)
+  const reach = Math.max(...list.map((f) => f.len)) * 1.12 + 8
+  const back = L * 0.2
+  const [x0, y0] = [Math.floor(px - reach), Math.floor(py - back)]
+  const [w, h] = [Math.ceil(reach + back), Math.ceil(reach + back)]
+  const svg = el(null, 'svg', { class: 'leaf', viewBox: `${x0} ${y0} ${w} ${h}`, 'aria-hidden': 'true', focusable: 'false' })
+  svg.style.cssText =
+    `left:${x0}px;top:${y0}px;width:${w}px;height:${h}px;` +
+    `transform-origin:${r1(px - x0)}px ${r1(py - y0)}px;` +
+    `--dur:${r1(R.range(7, 11))}s;--del:${r1(-R.range(0, 9))}s;` +
+    `--grow:${(1 + R.range(0.02, 0.035)).toFixed(3)};--tilt:${r1(R.range(-0.8, 0.8) * 10) / 10}deg`
+  for (const f of list) feather(svg, f)
+  return svg
+}
+
+function feather(svg, f) {
   const ca = Math.cos(f.a)
   const sa = Math.sin(f.a)
   const at = (u, v) => [f.px + u * ca - v * sa, f.py + u * sa + v * ca]
   const P = (u, v) => at(u, v).map(r1).join(' ')
 
-  // Bounding box from the outline's control points, padded for the filter and the breathing
-  const pts = [at(0, -f.w * 1.4), at(0, f.w * 1.4), at(f.len * 0.42, -f.w * 1.4), at(f.len * 0.42, f.w * 1.4), at(f.len * 1.06, f.bend)]
-  const pad = 6
-  const x0 = Math.floor(Math.min(...pts.map((p) => p[0])) - pad)
-  const y0 = Math.floor(Math.min(...pts.map((p) => p[1])) - pad)
-  const x1 = Math.ceil(Math.max(...pts.map((p) => p[0])) + pad)
-  const y1 = Math.ceil(Math.max(...pts.map((p) => p[1])) + pad)
-
-  const svg = el(null, 'svg', {
-    class: 'leaf',
-    viewBox: `${x0} ${y0} ${x1 - x0} ${y1 - y0}`,
-    'aria-hidden': 'true',
-    focusable: 'false',
-  })
-  // Breathing: each leaf swells along its length about the wing's pivot, on its own rhythm
-  svg.style.cssText =
-    `left:${x0}px;top:${y0}px;width:${x1 - x0}px;height:${y1 - y0}px;` +
-    `transform-origin:${r1(f.px - x0)}px ${r1(f.py - y0)}px;` +
-    `--dur:${r1(R.range(5.5, 9))}s;--del:${r1(-R.range(0, 9))}s;` +
-    `--grow:${(1 + R.range(0.025, 0.05)).toFixed(3)};--tilt:${r1(R.range(-1.2, 1.2) * 10) / 10}deg`
-
-  const g = el(svg, 'g', { filter: 'url(#leaf)', opacity: 0.74 })
+  const g = el(svg, 'g', { filter: 'url(#leaf)', opacity: 0.46 })
   el(g, 'path', {
     d:
       `M${P(0, -f.w * 0.3)}` +
@@ -92,18 +87,13 @@ function featherSvg(f, i, R) {
     'stroke-opacity': 0.55,
     'stroke-linecap': 'round',
   })
-  svg.dataset.i = i
-  return svg
 }
 
 /* ---------- The sun's face ---------- */
 
 /**
- * The disc the feathers flare from, centred on the wing's pivot (mostly off the corner). Its
- * surface moves without ever re-running a filter: two filtered discs, each its own composited
- * layer, turn slowly in opposite directions (the hammered leaf one way, soft bright cells the
- * other, so the face seems to churn), and a faint fan of glints sweeps round
- * over the gold. CSS: .sun-* (no blend modes: they dropped frames).
+ * The disc the feathers flare from, centred on the sun's pivot (mostly off the corner): hammered
+ * leaf, painted once and turned slowly as a single layer.
  */
 function sun(layer, R, W, H) {
   const { px, py, L } = wingGeom(W, H)
@@ -124,10 +114,10 @@ function sun(layer, R, W, H) {
   disc('sun-face', (svg) => {
     // Pale, white-hot centre to deep gold at the rim (radial, so only the texture shows the turn)
     const grad = el(el(svg, 'defs'), 'radialGradient', { id: 'sun-grad', gradientUnits: 'userSpaceOnUse', cx: r1(px), cy: r1(py), r: r1(r) })
-    for (const [o, c] of [[0, '#f4e2ad'], [0.35, '#e6c677'], [0.75, '#c99d45'], [1, '#9a7026']]) el(grad, 'stop', { offset: o, 'stop-color': c })
-    const g = el(svg, 'g', { filter: 'url(#leaf)', opacity: 0.82 })
+    for (const [o, c] of [[0, '#cfb064'], [0.35, '#b8944a'], [0.75, '#997430'], [1, '#735219']]) el(grad, 'stop', { offset: o, 'stop-color': c })
+    const g = el(svg, 'g', { filter: 'url(#leaf)', opacity: 0.62 })
     el(g, 'circle', { cx: r1(px), cy: r1(py), r: r1(r), fill: 'url(#sun-grad)' })
-    el(g, 'circle', { cx: r1(px), cy: r1(py), r: r1(r - 1.2), fill: 'none', stroke: '#fbe7a8', 'stroke-width': 1, 'stroke-opacity': 0.5 })
+    el(g, 'circle', { cx: r1(px), cy: r1(py), r: r1(r - 1.2), fill: 'none', stroke: '#fbe7a8', 'stroke-width': 1, 'stroke-opacity': 0.25 })
     el(g, 'circle', { cx: r1(px), cy: r1(py), r: r1(r - 0.4), fill: 'none', stroke: '#5a4116', 'stroke-width': 0.8 })
     for (const k of [0.34, 0.58, 0.8, 0.93]) {
       const c = 2 * Math.PI * r * k
@@ -158,18 +148,6 @@ function sun(layer, R, W, H) {
       })
     }
   })
-
-  // Soft bright cells, turning the other way
-  disc('sun-cells', (svg) => {
-    el(svg, 'circle', { cx: r1(px), cy: r1(py), r: r1(r * 0.985), fill: '#fff3cf', filter: 'url(#sun-cells)' })
-  })
-
-  // Glints sweeping round over the face and the feathers
-  const glint = document.createElement('div')
-  glint.className = 'sun-glint'
-  const G = L * 1.15
-  glint.style.cssText = `left:${r1(px - G)}px;top:${r1(py - G)}px;width:${r1(2 * G)}px;height:${r1(2 * G)}px`
-  layer.append(glint)
 }
 
 /** Mount the wing into `layer` (a div over the scene) and rebuild it when the scene resizes. */
@@ -189,7 +167,7 @@ export function mountWing(layer, { seed }) {
     const stream = streams(seed)
     const list = feathers(stream(1), W, H)
     const timing = stream(6)
-    list.forEach((f, i) => layer.append(featherSvg(f, i, timing)))
+    for (const row of [0, 1, 2]) layer.append(rowSvg(list.filter((f) => f.row === row), timing, W, H))
     sun(layer, stream(8), W, H)
   }
   new ResizeObserver(() => requestAnimationFrame(build)).observe(layer)
@@ -199,7 +177,7 @@ export function mountWing(layer, { seed }) {
 
 /**
  * Flecks shed by the wing and drifting down through the light. Each falls a little way,
- * slowly, fading in and out, then starts again (CSS: .mote).
+ * slowly, fading in and out, then starts again (painted by stage.js).
  */
 export function drawDust(svg, W, H, stream) {
   const desk = desktopMQ.matches

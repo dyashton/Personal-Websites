@@ -35,13 +35,6 @@
       </feMerge>
     </filter>
 
-    <!-- The sun's churning surface: soft bright cells of light, clipped to the disc -->
-    <filter id="sun-cells" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="21" result="cellNoise" />
-      <feColorMatrix in="cellNoise" type="matrix" values="0 0 0 0 1  0 0 0 0 .93  0 0 0 0 .72  3.4 0 0 0 -1.55" result="cells" />
-      <feComposite in="cells" in2="SourceAlpha" operator="in" />
-    </filter>
-
     <!-- Leiwen key corner (top-left orientation; mirrored in CSS for the others) -->
     <symbol id="corner" viewBox="0 0 40 40">
       <g fill="none" stroke="url(#g-orn)" stroke-width="1.3">
